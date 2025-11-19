@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Grapheme cluster highlighting utility classes */
+.cluster-highlight {
+  padding: 0 2px;
+  border-radius: 3px;
+  font-weight: 600;
+  background: #ffe9b3;
+  color: #7a4a00;
+}
+@media (prefers-color-scheme: dark) {
+  .cluster-highlight {
+    background: #624100;
+    color: #f9d089;
+  }
+}
+
+/* Fine-grained coloring by cluster key (data attribute) */
+[data-cluster-key="nasal-digraph"],
+[data-cluster-key="nasal-trigraph"] {
+  background: #ffd4d4;
+  color: #7a1e1e;
+}
+@media (prefers-color-scheme: dark) {
+  [data-cluster-key="nasal-digraph"],
+  [data-cluster-key="nasal-trigraph"] {
+    background: #5a2323;
+    color: #ffb0b0;
+  }
+}
+
+[data-cluster-key="ch"],
+[data-cluster-key="gn"],
+[data-cluster-key="ph"] {
+  background: #d0e9ff;
+  color: #033b5d;
+}
+@media (prefers-color-scheme: dark) {
+  [data-cluster-key="ch"],
+  [data-cluster-key="gn"],
+  [data-cluster-key="ph"] {
+    background: #0f2e45;
+    color: #b9ddff;
+  }
+}
+
+[data-cluster-key="oi"],
+[data-cluster-key="au"],
+[data-cluster-key="eau"],
+[data-cluster-key="ou"] {
+  background: #d9ffd9;
+  color: #124b12;
+}
+@media (prefers-color-scheme: dark) {
+  [data-cluster-key="oi"],
+  [data-cluster-key="au"],
+  [data-cluster-key="eau"],
+  [data-cluster-key="ou"] {
+    background: #163416;
+    color: #bfffbf;
+  }
+}
+
+[data-cluster-key="qu"],
+[data-cluster-key="gu-before-ei"],
+[data-cluster-key="ll-in-ille"],
+[data-cluster-key="il-final-after-e"] {
+  background: #f1d9ff;
+  color: #4d2466;
+}
+@media (prefers-color-scheme: dark) {
+  [data-cluster-key="qu"],
+  [data-cluster-key="gu-before-ei"],
+  [data-cluster-key="ll-in-ille"],
+  [data-cluster-key="il-final-after-e"] {
+    background: #3a1d4a;
+    color: #e9c9ff;
+  }
+}
+
